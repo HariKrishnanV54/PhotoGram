@@ -1,33 +1,45 @@
 import React from "react";
-import { FaMagnifyingGlass, FaBell } from "react-icons/fa6";
+import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { FaMagnifyingGlass, FaHeart, FaBagShopping } from "react-icons/fa6";
+import { searchImages } from "../redux/ImgSlice";
 
-function Topbar() {
+function TopBar() {
+  const dispatch = useDispatch();
+  const wishlist = useSelector((state) => state.wishlistReducer);
+  const cart = useSelector((state) => state.cartReducer);
+
   return (
-    <div className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between">
-      {/* Search Bar */}
-      <div className="relative w-80">
-        <FaMagnifyingGlass className="absolute left-3 top-3 text-slate-400 text-sm" />
+    <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-10">
+      <div className="relative flex-1 max-w-md">
+        <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" />
         <input
           type="text"
-          placeholder="Search photos..."
-          className="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-100 text-sm outline-none"
+          onChange={(e) => dispatch(searchImages(e.target.value))}
+          placeholder="Search pins..."
+          className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-100 text-xs text-slate-800 focus:outline-none"
         />
       </div>
 
-      {/* Right Profile */}
-      <div className="flex items-center gap-4">
-        <button className="p-2 rounded-lg border border-slate-200 text-slate-600">
-          <FaBell />
-        </button>
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
-            HK
-          </div>
-          <span className="text-sm font-medium text-slate-800">Hari Krishnan</span>
-        </div>
+      <div className="flex items-center gap-3">
+        <Link
+          to="/wishlist"
+          className="px-3 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5"
+        >
+          <FaHeart className="text-rose-500" />
+          <span>{wishlist.length}</span>
+        </Link>
+
+        <Link
+          to="/cart"
+          className="px-3.5 py-2 rounded-full bg-slate-900 text-white text-xs font-medium flex items-center gap-2"
+        >
+          <FaBagShopping />
+          <span>4K Cart ({cart.length})</span>
+        </Link>
       </div>
-    </div>
+    </header>
   );
 }
 
-export default Topbar;
+export default TopBar;
