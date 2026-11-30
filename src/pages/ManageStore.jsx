@@ -33,7 +33,7 @@ function ManageStore() {
     setTitle("");
     setPrice4K("");
     setImage("");
-    alert("Pin added!");
+    alert("Pic added!");
   };
 
   return (
@@ -44,14 +44,14 @@ function ManageStore() {
         <TopBar />
 
         <main className="p-6 flex-1">
-          <h1 className="text-2xl font-bold text-slate-900 mb-6">Creator Studio</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-6">Upload Pic</h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <form
               onSubmit={handlePublish}
               className="bg-white rounded-2xl border p-6 space-y-4 h-fit"
             >
-              <h2 className="text-base font-bold">Add New Pin</h2>
+              <h2 className="text-base font-bold">Add New Pic</h2>
 
               <input
                 type="text"
@@ -93,7 +93,7 @@ function ManageStore() {
                 className="w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FaCloudArrowUp />
-                <span>Publish</span>
+                <span>Publish Pic</span>
               </button>
             </form>
 
@@ -101,28 +101,28 @@ function ManageStore() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b text-xs text-slate-500">
-                    <th className="py-3 px-4">Photo</th>
+                    <th className="py-3 px-4">Pic</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">4K Price</th>
                     <th className="py-3 px-4">Delete</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y text-sm">
-                  {allImages.map((pin) => (
-                    <tr key={pin.id}>
+                  {allImages.map((pic) => (
+                    <tr key={pic.id}>
                       <td className="py-3 px-4 flex items-center gap-3">
                         <img
-                          src={pin.image}
-                          alt={pin.title}
+                          src={pic.image}
+                          alt={pic.title}
                           className="w-10 h-10 rounded-lg object-cover"
                         />
-                        <span className="font-bold">{pin.title}</span>
+                        <span className="font-bold">{pic.title}</span>
                       </td>
-                      <td className="py-3 px-4">{pin.category}</td>
-                      <td className="py-3 px-4 font-bold">₹{pin.price4K}</td>
+                      <td className="py-3 px-4">{pic.category}</td>
+                      <td className="py-3 px-4 font-bold">₹{pic.price4K}</td>
                       <td className="py-3 px-4">
                         <button
-                          onClick={() => dispatch(deleteImage(pin.id))}
+                          onClick={() => dispatch(deleteImage(pic.id))}
                           className="text-rose-500 cursor-pointer"
                         >
                           <FaTrash />

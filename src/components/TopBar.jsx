@@ -16,7 +16,7 @@ function TopBar() {
         <input
           type="text"
           onChange={(e) => dispatch(searchImages(e.target.value))}
-          placeholder="Search pins..."
+          placeholder="Search pics..."
           className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-100 text-xs text-slate-800 focus:outline-none"
         />
       </div>
@@ -25,6 +25,7 @@ function TopBar() {
         <Link
           to="/wishlist"
           className="px-3 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5"
+          title="Saved Pics"
         >
           <FaHeart className="text-rose-500" />
           <span>{wishlist.length}</span>

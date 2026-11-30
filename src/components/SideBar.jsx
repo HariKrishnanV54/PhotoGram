@@ -4,7 +4,6 @@ import {
   FaCompass,
   FaHeart,
   FaBagShopping,
-  FaDownload,
   FaCloudArrowUp,
   FaCameraRetro,
 } from "react-icons/fa6";
@@ -18,55 +17,35 @@ function SideBar() {
     }`;
 
   return (
-    <aside className="w-64 bg-white border-r border-slate-200/80 min-h-screen p-5 hidden md:flex flex-col justify-between shrink-0">
-      <div>
-        {/* Brand Logo */}
-        <div className="flex items-center gap-2.5 px-2 mb-8">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
-            <FaCameraRetro />
-          </div>
-          <div>
-            <h1 className="text-base font-bold text-slate-900 leading-none">PixelVault</h1>
-            <span className="text-[11px] text-slate-400">1080p Free • 4K Pro</span>
-          </div>
+    <aside className="w-60 bg-white border-r border-slate-200 min-h-screen p-5 hidden md:flex flex-col shrink-0">
+      <div className="flex items-center gap-2.5 px-2 mb-8">
+        <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+          <FaCameraRetro />
         </div>
-
-        {/* Navigation Links */}
-        <nav className="space-y-1.5">
-          <NavLink to="/" className={linkClass}>
-            <FaCompass />
-            <span>Explore Feed</span>
-          </NavLink>
-
-          <NavLink to="/wishlist" className={linkClass}>
-            <FaHeart />
-            <span>Saved Pins</span>
-          </NavLink>
-
-          <NavLink to="/cart" className={linkClass}>
-            <FaBagShopping />
-            <span>4K Cart</span>
-          </NavLink>
-
-          <NavLink to="/orders" className={linkClass}>
-            <FaDownload />
-            <span>Downloads & Licenses</span>
-          </NavLink>
-
-          <NavLink to="/manage" className={linkClass}>
-            <FaCloudArrowUp />
-            <span>Creator Studio</span>
-          </NavLink>
-        </nav>
+        <h1 className="text-base font-bold text-slate-900">PhotoGram</h1>
       </div>
 
-      {/* Bottom Pro Note */}
-      <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-        <p className="text-xs font-bold text-slate-900">Freemium 4K Model</p>
-        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-          All 1080p wallpapers are free. Upgrade any pin to 4K RAW for commercial print rights.
-        </p>
-      </div>
+      <nav className="space-y-1.5">
+        <NavLink to="/" className={linkClass}>
+          <FaCompass />
+          <span>Explore</span>
+        </NavLink>
+
+        <NavLink to="/wishlist" className={linkClass}>
+          <FaHeart />
+          <span>Saved Pics</span>
+        </NavLink>
+
+        <NavLink to="/cart" className={linkClass}>
+          <FaBagShopping />
+          <span>Cart</span>
+        </NavLink>
+
+        <NavLink to="/manage" className={linkClass}>
+          <FaCloudArrowUp />
+          <span>Upload Pic</span>
+        </NavLink>
+      </nav>
     </aside>
   );
 }

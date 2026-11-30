@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialImages = [
+  // Automotive
   {
     id: 1,
     title: "Obsidian GT3",
@@ -9,217 +10,179 @@ const initialImages = [
     category: "Automotive",
     price4K: 1200,
     resolution: "6000 × 4000 px",
-    image: "https://i.pinimg.com/1200x/82/bd/8c/82bd8c580d65d10a4ee7e5d9ea5649f0.jpg",
+    image: "https://i.pinimg.com/1200x/4c/cb/64/4ccb649f0c4929d0a0eda00badfb479c.jpg",
     description: "High-contrast trackside capture in low ambient light with sharp aerodynamic lines."
   },
   {
     id: 2,
-    title: "Monsoon Mist",
-    photographer: "Aarav Menon",
-    location: "Wayanad",
-    category: "Nature",
-    price4K: 950,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-    description: "Early morning valley fog drifting over lush Western Ghats ridges."
-  },
-  {
-    id: 3,
-    title: "Chiaroscuro Noir",
-    photographer: "Elena Vance",
-    location: "Studio Noir",
-    category: "Portraits",
-    price4K: 1500,
-    resolution: "5472 × 3648 px",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-    description: "Editorial low-key studio portrait emphasizing dramatic shadow falloff."
-  },
-  {
-    id: 4,
-    title: "Brutalist Geometry",
-    photographer: "Kiran Das",
-    location: "Bengaluru",
-    category: "Minimalist",
-    price4K: 850,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
-    description: "Clean architectural lines and soft daylight shadows on raw concrete."
-  },
-  {
-    id: 5,
-    title: "Harbor Dawn",
-    photographer: "Nikhil Varma",
-    location: "Fort Kochi",
-    category: "Nature",
-    price4K: 1100,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
-    description: "Calm coastal horizon at first light with warm golden reflections."
-  },
-  {
-    id: 6,
-    title: "Alpine Ridge",
-    photographer: "Meera Nair",
-    location: "Munnar",
-    category: "Nature",
-    price4K: 1350,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-    description: "Crisp high-altitude mountain peaks piercing through thin morning clouds."
-  },
-  {
-    id: 7,
     title: "Midnight Apex",
     photographer: "Rohan Shenoy",
     location: "Chennai",
     category: "Automotive",
     price4K: 1400,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.pinimg.com/1200x/f5/1f/2d/f51f2d2bf37ca6455dc3db8fa6fcd28d.jpg",
     description: "Rear three-quarter angle of a matte black sports coupe under street lamps."
   },
   {
-    id: 8,
-    title: "Neon Rain",
-    photographer: "Devika Pillai",
-    location: "Mumbai",
-    category: "Portraits",
-    price4K: 1250,
-    resolution: "5472 × 3648 px",
-    image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
-    description: "Candid night portrait lit by wet pavement reflections and city neon."
-  },
-  {
-    id: 9,
-    title: "Silent Dune",
-    photographer: "Arjun Kurup",
-    location: "Jaisalmer",
-    category: "Minimalist",
-    price4K: 900,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80",
-    description: "Wind-sculpted desert ridge dividing warm sunlight and deep shadow."
-  },
-  {
-    id: 10,
+    id: 3,
     title: "Turbo Heritage",
     photographer: "Hari Krishnan",
     location: "Coimbatore",
     category: "Automotive",
     price4K: 1300,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.pinimg.com/736x/96/16/6d/96166dc527781eb7c9f8608056227e5a.jpg",
     description: "Classic European grand tourer captured on a misty hill climb."
   },
   {
-    id: 11,
-    title: "Emerald Canopy",
-    photographer: "Sneha Thomas",
-    location: "Silent Valley",
-    category: "Nature",
-    price4K: 1050,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
-    description: "Sunbeams cutting through dense rainforest foliage after afternoon rain."
-  },
-  {
-    id: 12,
-    title: "Monochrome Gaze",
-    photographer: "Vikramaditya Rao",
-    location: "Delhi",
-    category: "Portraits",
-    price4K: 1150,
-    resolution: "5472 × 3648 px",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
-    description: "Sharp black-and-white character portrait shot on an 85mm prime lens."
-  },
-  {
-    id: 13,
-    title: "Nordic Stairwell",
-    photographer: "Kiran Das",
-    location: "Hyderabad",
-    category: "Minimalist",
-    price4K: 800,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=80",
-    description: "Spiral geometry and monochrome light gradient in a modern gallery."
-  },
-  {
-    id: 14,
+    id: 4,
     title: "Carbon Drift",
     photographer: "Rohan Shenoy",
     location: "Buddh Circuit",
     category: "Automotive",
     price4K: 1450,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.pinimg.com/736x/20/1a/c3/201ac34f5ce4d9b847ee74a45671fb7c.jpg",
     description: "Rolling motion blur shot highlighting carbon fiber bodywork."
   },
+
+  // Minimalist
   {
-    id: 15,
-    title: "Glacial Mirror",
-    photographer: "Meera Nair",
-    location: "Ladakh",
-    category: "Nature",
-    price4K: 1600,
+    id: 5,
+    title: "Brutalist Geometry",
+    photographer: "Kiran Das",
+    location: "Bengaluru",
+    category: "Minimalist",
+    price4K: 850,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
-    description: "Still mountain lake reflecting snow-dusted peaks at twilight."
+    image: "https://i.pinimg.com/1200x/82/bd/8c/82bd8c580d65d10a4ee7e5d9ea5649f0.jpg",
+    description: "Clean architectural lines and soft daylight shadows on raw concrete."
   },
   {
-    id: 16,
-    title: "Golden Hour Muse",
-    photographer: "Elena Vance",
-    location: "Goa",
-    category: "Portraits",
-    price4K: 1300,
-    resolution: "5472 × 3648 px",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
-    description: "Warm sunset rim light in an outdoor editorial fashion frame."
+    id: 6,
+    title: "Silent Dune",
+    photographer: "Arjun Kurup",
+    location: "Jaisalmer",
+    category: "Minimalist",
+    price4K: 900,
+    resolution: "6000 × 4000 px",
+    image: "https://i.pinimg.com/736x/23/9c/82/239c821659ea5c68b03981d2f5266028.jpg",
+    description: "Wind-sculpted desert ridge dividing warm sunlight and deep shadow."
   },
   {
-    id: 17,
+    id: 7,
+    title: "Nordic Stairwell",
+    photographer: "Kiran Das",
+    location: "Hyderabad",
+    category: "Minimalist",
+    price4K: 800,
+    resolution: "6000 × 4000 px",
+    image: "https://i.pinimg.com/736x/a7/62/35/a76235251c6b33e8d39ec63444f19653.jpg",
+    description: "Spiral geometry and monochrome light gradient in a modern gallery."
+  },
+  {
+    id: 8,
     title: "Pastel Facade",
     photographer: "Ananya Iyer",
     location: "Puducherry",
     category: "Minimalist",
     price4K: 850,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.pinimg.com/736x/cf/4c/65/cf4c6533cf5c9e59fbc6b40532a50444.jpg",
     description: "Minimalist window symmetry against a clean pastel stucco wall."
   },
+
+  // Portraits
   {
-    id: 18,
-    title: "Silver Arrow",
-    photographer: "Hari Krishnan",
-    location: "Kochi",
-    category: "Automotive",
+    id: 9,
+    title: "Chiaroscuro Noir",
+    photographer: "Elena Vance",
+    location: "Studio Noir",
+    category: "Portraits",
+    price4K: 1500,
+    resolution: "5472 × 3648 px",
+    image: "https://i.pinimg.com/1200x/36/e3/1f/36e31f8be9ba9840ef3a824fbcc0d055.jpg",
+    description: "Editorial low-key studio portrait emphasizing dramatic shadow falloff."
+  },
+  {
+    id: 10,
+    title: "Neon Rain",
+    photographer: "Devika Pillai",
+    location: "Mumbai",
+    category: "Portraits",
     price4K: 1250,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
-    description: "Sleek metallic silhouette photographed at dusk on an empty overpass."
+    resolution: "5472 × 3648 px",
+    image: "https://i.pinimg.com/736x/ac/f6/b7/acf6b76a8c9d39e6a53db969b269566d.jpg",
+    description: "Candid night portrait lit by wet pavement reflections and city neon."
   },
   {
-    id: 19,
-    title: "Basalt Coast",
-    photographer: "Nikhil Varma",
-    location: "Varkala",
-    category: "Nature",
+    id: 11,
+    title: "Monochrome Gaze",
+    photographer: "Vikramaditya Rao",
+    location: "Delhi",
+    category: "Portraits",
     price4K: 1150,
-    resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?auto=format&fit=crop&w=800&q=80",
-    description: "Long-exposure ocean waves crashing against dark coastal cliffs."
+    resolution: "5472 × 3648 px",
+    image: "https://i.pinimg.com/736x/1c/93/72/1c9372340f47cc399fa9c951096f4c53.jpg",
+    description: "Sharp black-and-white character portrait shot on an 85mm prime lens."
   },
   {
-    id: 20,
-    title: "Shadow Line",
-    photographer: "Arjun Kurup",
-    location: "Jaipur",
-    category: "Minimalist",
+    id: 12,
+    title: "Golden Hour Muse",
+    photographer: "Elena Vance",
+    location: "Goa",
+    category: "Portraits",
+    price4K: 1300,
+    resolution: "5472 × 3648 px",
+    image: "https://i.pinimg.com/736x/dc/b6/98/dcb698d9ec6206cd6f75d6e5c0679fd9.jpg",
+    description: "Warm sunset rim light in an outdoor editorial fashion frame."
+  },
+
+  // Nature
+  {
+    id: 13,
+    title: "Monsoon Mist",
+    photographer: "Aarav Menon",
+    location: "Wayanad",
+    category: "Nature",
     price4K: 950,
     resolution: "6000 × 4000 px",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
-    description: "High-angle architectural glass grid fading into crisp sky reflections."
+    image: "https://i.pinimg.com/1200x/1b/da/12/1bda12741e17dc4192cf014509103b0e.jpg",
+    description: "Early morning valley fog drifting over lush Western Ghats ridges."
+  },
+  {
+    id: 14,
+    title: "Harbor Dawn",
+    photographer: "Nikhil Varma",
+    location: "Fort Kochi",
+    category: "Nature",
+    price4K: 1100,
+    resolution: "6000 × 4000 px",
+    image: "https://i.pinimg.com/1200x/64/bd/ec/64bdecb22954064a86dbd58aa0201c36.jpg",
+    description: "Calm coastal horizon at first light with warm golden reflections."
+  },
+  {
+    id: 15,
+    title: "Alpine Ridge",
+    photographer: "Meera Nair",
+    location: "Munnar",
+    category: "Nature",
+    price4K: 1350,
+    resolution: "6000 × 4000 px",
+    image: "https://i.pinimg.com/1200x/d1/28/07/d128075c58738f2ade425a5a8edbed1d.jpg",
+    description: "Crisp high-altitude mountain peaks piercing through thin morning clouds."
+  },
+  {
+    id: 16,
+    title: "Emerald Canopy",
+    photographer: "Sneha Thomas",
+    location: "Silent Valley",
+    category: "Nature",
+    price4K: 1050,
+    resolution: "6000 × 4000 px",
+    image: "https://i.pinimg.com/1200x/cf/1d/b8/cf1db89fc8b650f69258258cb3423655.jpg",
+    description: "Sunbeams cutting through dense rainforest foliage after afternoon rain."
   }
 ];
 

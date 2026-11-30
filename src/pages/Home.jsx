@@ -14,30 +14,23 @@ function Home() {
   const wishlist = useSelector((state) => state.wishlistReducer);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const pinsPerPage = 6;
-  const totalPages = Math.ceil(filteredImages.length / pinsPerPage);
-  const currentPins = filteredImages.slice(
-    (currentPage - 1) * pinsPerPage,
-    currentPage * pinsPerPage
+  const picsPerPage = 6;
+  const totalPages = Math.ceil(filteredImages.length / picsPerPage);
+  const currentPics = filteredImages.slice(
+    (currentPage - 1) * picsPerPage,
+    currentPage * picsPerPage
   );
 
   const categories = ["All", "Automotive", "Nature", "Portraits", "Minimalist"];
 
-  const handleSave = (pin) => {
-    const exists = wishlist.find((item) => item.id === pin.id);
+  const handleSave = (pic) => {
+    const exists = wishlist.find((item) => item.id === pic.id);
     if (exists) {
       alert("Already saved!");
     } else {
-      dispatch(addToWishlist(pin));
-      alert("Pin saved!");
+      dispatch(addToWishlist(pic));
+      alert("Pic saved!");
     }
-  };
-
-  const handleFree1080p = (pin) => {
-    const oldList = JSON.parse(sessionStorage.getItem("downloads")) || [];
-    const newItem = { ...pin, tier: "1080p Free", paid: 0 };
-    sessionStorage.setItem("downloads", JSON.stringify([newItem, ...oldList]));
-    alert(`Downloaded ${pin.title} (1080p Free)!`);
   };
 
   return (
@@ -50,20 +43,20 @@ function Home() {
         <main className="p-6 flex-1">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Explore Feed</h1>
-              <p className="text-sm text-slate-500">Free 1080p downloads • Paid 4K masters</p>
+              <h1 className="text-2xl font-bold text-slate-900">Explore</h1>
+              <p className="text-sm text-slate-500">Free 1080p downloads • Paid 4K quality</p>
             </div>
 
             <Link
               to="/manage"
-              className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium flex items-center gap-2"
             >
               <FaCloudArrowUp />
-              <span>Upload Pin</span>
+              <span>Upload Pic</span>
             </Link>
           </div>
 
-          {/* Category Buttons */}
+          {/* Category Pills */}
           <div className="flex gap-2 mb-6 overflow-x-auto">
             {categories.map((cat) => (
               <button
@@ -83,59 +76,71 @@ function Home() {
             ))}
           </div>
 
-          {/* Pinterest Masonry Grid */}
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-            {currentPins.map((pin) => (
-              <div
-                key={pin.id}
-                className="break-inside-avoid bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
-              >
-                <div className="relative">
-                  <Link to={`/view/${pin.id}`}>
-                    <img
-                      src={pin.image}
-                      alt={pin.title}
-                      className="w-full h-64 object-cover cursor-pointer"
-                    />
-                  </Link>
-
-                  <button
-                    onClick={() => handleSave(pin)}
-                    className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-rose-500 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
-                  >
-                    <FaHeart />
-                    <span>Save</span>
-                  </button>
-                </div>
-
-                <div className="p-4 flex items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">{pin.title}</h3>
-                    <p className="text-xs text-slate-400">{pin.photographer}</p>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleFree1080p(pin)}
-                      className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1 cursor-pointer"
-                    >
-                      <FaDownload />
-                      <span>1080p</span>
-                    </button>
-
-                    <Link
-                      to={`/view/${pin.id}`}
-                      className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-medium"
-                    >
-                      4K ₹{pin.price4K}
+          {/* Masonry Grid */}
+          {currentPics.length === 0 ? (
+            <div className="bg-white rounded-2xl border p-10 text-center">
+              <p className="text-sm text-slate-500">No pics found.</p>
+            </div>
+          ) : (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+              {currentPics.map((pic, index) => (
+                <div
+                  key={pic.id}
+                  className="break-inside-avoid bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
+                >
+                  <div className="relative">
+                    <Link to={`/view/${pic.id}`}>
+                      <img
+                        src={pic.image}
+                        alt={pic.title}
+                        className={`w-full object-cover cursor-pointer ${
+                          index % 3 === 0 ? "h-80" : index % 3 === 1 ? "h-56" : "h-72"
+                        }`}
+                      />
                     </Link>
+
+                    <button
+                      onClick={() => handleSave(pic)}
+                      className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                    >
+                      <FaHeart />
+                      <span>Save</span>
+                    </button>
+                  </div>
+
+                  <div className="p-4 flex items-center justify-between gap-2">
+                    <div>
+                      <Link to={`/view/${pic.id}`} className="hover:text-blue-600">
+                        <h3 className="text-sm font-bold text-slate-900">{pic.title}</h3>
+                      </Link>
+                      <p className="text-xs text-slate-400">{pic.photographer}</p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={pic.image}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center gap-1"
+                      >
+                        <FaDownload />
+                        <span>1080p</span>
+                      </a>
+
+                      <Link
+                        to={`/view/${pic.id}`}
+                        className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium"
+                      >
+                        4K ₹{pic.price4K}
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
-          {/* Simple Pagination */}
+          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex items-center justify-center gap-4 mt-8">
               <button

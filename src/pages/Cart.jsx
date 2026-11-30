@@ -20,16 +20,9 @@ function Cart() {
   const totalAmount = cart.reduce((sum, item) => sum + item.totalPrice, 0);
 
   const handleCheckout = () => {
-    const oldList = JSON.parse(sessionStorage.getItem("downloads")) || [];
-    const paidItems = cart.map((item) => ({
-      ...item,
-      tier: "4K Pro License",
-      paid: item.totalPrice,
-    }));
-    sessionStorage.setItem("downloads", JSON.stringify([...paidItems, ...oldList]));
     dispatch(emptyCart());
-    alert("4K Master Licenses unlocked!");
-    navigate("/orders");
+    alert("4K order placed! Thank you for purchasing.");
+    navigate("/");
   };
 
   return (
@@ -40,11 +33,11 @@ function Cart() {
         <TopBar />
 
         <main className="p-6 flex-1">
-          <h1 className="text-2xl font-bold text-slate-900 mb-6">4K Master Cart</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-6">4K Cart</h1>
 
           {cart.length === 0 ? (
             <div className="bg-white rounded-2xl border p-10 text-center">
-              <p className="text-sm text-slate-500 mb-4">Your 4K Cart is empty.</p>
+              <p className="text-sm text-slate-500 mb-4">Your Cart is empty.</p>
               <Link to="/" className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs">
                 Shop More
               </Link>
@@ -58,7 +51,7 @@ function Cart() {
                       <tr className="bg-slate-50 border-b text-xs text-slate-500">
                         <th className="py-3 px-4">#</th>
                         <th className="py-3 px-4">Photo</th>
-                        <th className="py-3 px-4">Seats</th>
+                        <th className="py-3 px-4">Quantity</th>
                         <th className="py-3 px-4">Price</th>
                         <th className="py-3 px-4">Action</th>
                       </tr>
@@ -111,22 +104,30 @@ function Cart() {
                   </table>
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-4 flex items-center gap-3">
                   <button
                     onClick={() => dispatch(emptyCart())}
                     className="px-4 py-2 rounded-xl bg-white border text-xs font-medium cursor-pointer"
                   >
                     Empty Cart
                   </button>
+                  <Link
+                    to="/"
+                    className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium"
+                  >
+                    Shop More
+                  </Link>
                 </div>
               </div>
 
               <div className="bg-white rounded-2xl border p-6 h-fit">
-                <h2 className="text-base font-bold mb-4">Total Amount</h2>
-                <p className="text-2xl font-bold text-blue-600 mb-6">₹{totalAmount}</p>
+                <h2 className="text-base font-bold mb-2">Total Products: {cart.length}</h2>
+                <p className="text-xl font-bold text-blue-600 mb-6">
+                  Total Amount: ₹{totalAmount}
+                </p>
                 <button
                   onClick={handleCheckout}
-                  className="w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
                 >
                   Checkout
                 </button>

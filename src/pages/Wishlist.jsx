@@ -12,10 +12,10 @@ function Wishlist() {
   const dispatch = useDispatch();
   const wishlist = useSelector((state) => state.wishlistReducer);
 
-  const handleMoveToCart = (pin) => {
-    dispatch(addToCart(pin));
-    dispatch(removeWishlistItem(pin.id));
-    alert("Moved 4K license to Cart!");
+  const handleMoveToCart = (pic) => {
+    dispatch(addToCart(pic));
+    dispatch(removeWishlistItem(pic.id));
+    alert("Moved 4K pic to Cart!");
   };
 
   return (
@@ -26,35 +26,37 @@ function Wishlist() {
         <TopBar />
 
         <main className="p-6 flex-1">
-          <h1 className="text-2xl font-bold text-slate-900 mb-6">Saved Pins</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-6">Saved Pics</h1>
 
           {wishlist.length === 0 ? (
             <div className="bg-white rounded-2xl border p-10 text-center">
-              <p className="text-sm text-slate-500 mb-4">No saved pins yet.</p>
+              <p className="text-sm text-slate-500 mb-4">No saved pics yet.</p>
               <Link to="/" className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs">
-                Explore Feed
+                Explore Pics
               </Link>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {wishlist.map((pin) => (
-                  <div key={pin.id} className="bg-white rounded-2xl border overflow-hidden">
-                    <img src={pin.image} alt={pin.title} className="w-full h-52 object-cover" />
+                {wishlist.map((pic) => (
+                  <div key={pic.id} className="bg-white rounded-2xl border overflow-hidden">
+                    <Link to={`/view/${pic.id}`}>
+                      <img src={pic.image} alt={pic.title} className="w-full h-52 object-cover" />
+                    </Link>
                     <div className="p-4">
-                      <h3 className="text-sm font-bold">{pin.title}</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">4K ₹{pin.price4K}</p>
+                      <h3 className="text-sm font-bold">{pic.title}</h3>
+                      <p className="text-xs text-slate-400 mt-0.5">4K ₹{pic.price4K}</p>
 
                       <div className="mt-4 flex items-center gap-2">
                         <button
-                          onClick={() => handleMoveToCart(pin)}
+                          onClick={() => handleMoveToCart(pic)}
                           className="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs flex items-center gap-1.5 cursor-pointer"
                         >
                           <FaBagShopping />
                           <span>Buy 4K</span>
                         </button>
                         <button
-                          onClick={() => dispatch(removeWishlistItem(pin.id))}
+                          onClick={() => dispatch(removeWishlistItem(pic.id))}
                           className="px-3 py-2 rounded-xl border text-slate-500 text-xs cursor-pointer"
                         >
                           <FaTrash />
