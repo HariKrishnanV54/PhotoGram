@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const BASE_URL = (import.meta.env.VITE_API_URL || "https://YOUR-ACTUAL-RENDER-URL.onrender.com").replace(/\/$/, "");
+const BASE_URL = (import.meta.env.VITE_API_URL || "https://photogram-1-mgma.onrender.com").replace(/\/$/, "");
 const API_URL = `${BASE_URL}/images`;
 
 // 1. Fetch all images from json-server
