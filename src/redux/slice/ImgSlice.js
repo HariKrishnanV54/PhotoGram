@@ -1,7 +1,8 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_URL = `${import.meta.env.VITE_API_URL || "https://YOUR-ACTUAL-RENDER-URL.onrender.com"}/images`;
+const BASE_URL = (import.meta.env.VITE_API_URL || "https://YOUR-ACTUAL-RENDER-URL.onrender.com").replace(/\/$/, "");
+const API_URL = `${BASE_URL}/images`;
 
 // 1. Fetch all images from json-server
 export const fetchImages = createAsyncThunk("images/fetchImages", async () => {
@@ -41,24 +42,26 @@ const ImgSlice = createSlice({
   reducers: {
     filterByCategory: (state, action) => {
       state.selectedCategory = action.payload;
+      const query = state.searchQuery.toLowerCase();
       state.filteredImages = state.allImages.filter((item) => {
         const matchesCat =
           action.payload === "All" || item.category === action.payload;
         const matchesSearch =
-          item.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
-          item.photographer.toLowerCase().includes(state.searchQuery.toLowerCase());
+          (item.title || "").toLowerCase().includes(query) ||
+          (item.photographer || "").toLowerCase().includes(query);
         return matchesCat && matchesSearch;
       });
     },
     searchImages: (state, action) => {
       state.searchQuery = action.payload;
+      const query = action.payload.toLowerCase();
       state.filteredImages = state.allImages.filter((item) => {
         const matchesCat =
           state.selectedCategory === "All" ||
           item.category === state.selectedCategory;
         const matchesSearch =
-          item.title.toLowerCase().includes(action.payload.toLowerCase()) ||
-          item.photographer.toLowerCase().includes(action.payload.toLowerCase());
+          (item.title || "").toLowerCase().includes(query) ||
+          (item.photographer || "").toLowerCase().includes(query);
         return matchesCat && matchesSearch;
       });
     }
