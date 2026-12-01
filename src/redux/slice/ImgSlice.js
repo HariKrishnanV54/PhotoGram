@@ -1,7 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const BASE_URL = (import.meta.env.VITE_API_URL || "https://photogram-1-mgma.onrender.com").replace(/\/$/, "");
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://photogram-1-mgma.onrender.com"
+).replace(/\/$/, "");
 const API_URL = `${BASE_URL}/images`;
 
 // 1. Fetch all images from json-server
@@ -17,7 +19,7 @@ export const addImage = createAsyncThunk("images/addImage", async (imageData) =>
     resolution: "6000 × 4000 px",
     photographer: "Hari Krishnan",
     location: "Kochi",
-    ...imageData
+    ...imageData,
   };
   const response = await axios.post(API_URL, newImage);
   return response.data;
@@ -37,7 +39,7 @@ const ImgSlice = createSlice({
     selectedCategory: "All",
     searchQuery: "",
     loading: false,
-    error: ""
+    error: "",
   },
   reducers: {
     filterByCategory: (state, action) => {
@@ -64,11 +66,10 @@ const ImgSlice = createSlice({
           (item.photographer || "").toLowerCase().includes(query);
         return matchesCat && matchesSearch;
       });
-    }
+    },
   },
   extraReducers: (builder) => {
     builder
-      // Fetch Images
       .addCase(fetchImages.pending, (state) => {
         state.loading = true;
         state.error = "";
@@ -82,14 +83,10 @@ const ImgSlice = createSlice({
         state.loading = false;
         state.error = action.error.message || "Failed to fetch images";
       })
-
-      // Add Image
       .addCase(addImage.fulfilled, (state, action) => {
         state.allImages.unshift(action.payload);
         state.filteredImages = state.allImages;
       })
-
-      // Delete Image
       .addCase(deleteImage.fulfilled, (state, action) => {
         state.allImages = state.allImages.filter(
           (item) => String(item.id) !== String(action.payload)
@@ -98,7 +95,7 @@ const ImgSlice = createSlice({
           (item) => String(item.id) !== String(action.payload)
         );
       });
-  }
+  },
 });
 
 export const { filterByCategory, searchImages } = ImgSlice.actions;
