@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { FaCloudArrowUp, FaTrash } from "react-icons/fa6";
-import { addImage, deleteImage } from "../redux/ImgSlice";
+import { fetchImages, addImage, deleteImage } from "../redux/slice/ImgSlice";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import SideBar from "../components/SideBar";
@@ -11,28 +11,61 @@ function ManageStore() {
   const { allImages } = useSelector((state) => state.images);
 
   const [title, setTitle] = useState("");
+  const [photographer, setPhotographer] = useState("");
   const [category, setCategory] = useState("Automotive");
-  const [price4K, setPrice4K] = useState("");
+  const [customCategory, setCustomCategory] = useState("");
   const [image, setImage] = useState("");
+
+  const defaultCategories = ["Automotive", "Nature", "Portraits", "Minimalist"];
+  const categories = [
+    ...new Set([
+      ...defaultCategories,
+      ...allImages.map((pic) => pic.category).filter(Boolean),
+    ]),
+  ];
+
+  useEffect(() => {
+    if (allImages.length === 0) {
+      dispatch(fetchImages());
+    }
+  }, [dispatch, allImages.length]);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImage(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handlePublish = (e) => {
     e.preventDefault();
-    if (!title || !price4K || !image) {
+    const finalCategory =
+      category === "__new__" ? customCategory.trim() : category;
+
+    if (!title || !photographer.trim() || !finalCategory || !image) {
       alert("Fill all fields!");
       return;
     }
+
     dispatch(
       addImage({
         title,
-        category,
-        price4K: Number(price4K),
+        photographer: photographer.trim(),
+        category: finalCategory,
         image,
-        description: "Free 1080p wallpaper & commercial 4K print.",
+        description: "Free 1080p wallpaper & unlimited 4K with Pro subscription.",
       })
     );
     setTitle("");
-    setPrice4K("");
+    setPhotographer("");
+    setCategory(finalCategory);
+    setCustomCategory("");
     setImage("");
+    e.target.reset();
     alert("Pic added!");
   };
 
@@ -61,32 +94,61 @@ function ManageStore() {
                 className="w-full px-3 py-2 rounded-xl border text-sm"
               />
 
+              <input
+                type="text"
+                placeholder="Photographer Name"
+                value={photographer}
+                onChange={(e) => setPhotographer(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border text-sm"
+              />
+
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl border text-sm bg-white"
               >
-                <option>Automotive</option>
-                <option>Nature</option>
-                <option>Portraits</option>
-                <option>Minimalist</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+                <option value="__new__">+ Add New Category</option>
               </select>
 
-              <input
-                type="number"
-                placeholder="4K Price (₹)"
-                value={price4K}
-                onChange={(e) => setPrice4K(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border text-sm"
-              />
+              {category === "__new__" && (
+                <input
+                  type="text"
+                  placeholder="Enter new category name"
+                  value={customCategory}
+                  onChange={(e) => setCustomCategory(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                />
+              )}
 
-              <input
-                type="text"
-                placeholder="Image URL"
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border text-sm"
-              />
+              <div className="space-y-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="w-full px-3 py-2 rounded-xl border text-sm file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-blue-50 file:text-blue-600 cursor-pointer"
+                />
+
+                <input
+                  type="text"
+                  placeholder="Or paste Image URL"
+                  value={image.startsWith("data:") ? "" : image}
+                  onChange={(e) => setImage(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border text-sm"
+                />
+              </div>
+
+              {image && (
+                <img
+                  src={image}
+                  alt="Preview"
+                  className="w-full h-36 object-cover rounded-xl border"
+                />
+              )}
 
               <button
                 type="submit"
@@ -103,7 +165,7 @@ function ManageStore() {
                   <tr className="bg-slate-50 border-b text-xs text-slate-500">
                     <th className="py-3 px-4">Pic</th>
                     <th className="py-3 px-4">Category</th>
-                    <th className="py-3 px-4">4K Price</th>
+                    <th className="py-3 px-4">Access</th>
                     <th className="py-3 px-4">Delete</th>
                   </tr>
                 </thead>
@@ -116,10 +178,17 @@ function ManageStore() {
                           alt={pic.title}
                           className="w-10 h-10 rounded-lg object-cover"
                         />
-                        <span className="font-bold">{pic.title}</span>
+                        <div>
+                          <p className="font-bold">{pic.title}</p>
+                          <p className="text-xs text-slate-400">{pic.photographer}</p>
+                        </div>
                       </td>
                       <td className="py-3 px-4">{pic.category}</td>
-                      <td className="py-3 px-4 font-bold">₹{pic.price4K}</td>
+                      <td className="py-3 px-4">
+                        <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-medium">
+                          1080p Free / 4K Pro
+                        </span>
+                      </td>
                       <td className="py-3 px-4">
                         <button
                           onClick={() => dispatch(deleteImage(pic.id))}

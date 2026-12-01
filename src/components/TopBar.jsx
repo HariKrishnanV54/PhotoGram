@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FaMagnifyingGlass, FaHeart, FaBagShopping } from "react-icons/fa6";
-import { searchImages } from "../redux/ImgSlice";
+import { searchImages } from "../redux/slice/ImgSlice";
 
 function TopBar() {
   const dispatch = useDispatch();

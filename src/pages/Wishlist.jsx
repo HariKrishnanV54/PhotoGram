@@ -1,9 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { FaTrash, FaBagShopping } from "react-icons/fa6";
-import { removeWishlistItem, clearWishlist } from "../redux/WishListSlice";
-import { addToCart } from "../redux/CartSlice";
+import { FaTrash, FaDownload, FaCrown } from "react-icons/fa6";
+import { removeWishlistItem, clearWishlist } from "../redux/slice/WishListSlice";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import SideBar from "../components/SideBar";
@@ -11,11 +10,41 @@ import SideBar from "../components/SideBar";
 function Wishlist() {
   const dispatch = useDispatch();
   const wishlist = useSelector((state) => state.wishlistReducer);
+  const isSubscribed = sessionStorage.getItem("isPro") === "true";
 
-  const handleMoveToCart = (pic) => {
-    dispatch(addToCart(pic));
-    dispatch(removeWishlistItem(pic.id));
-    alert("Moved 4K pic to Cart!");
+  const handleDownload4K = async (pic) => {
+    const triggerLink = (href) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = `${pic.title}-4K.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    if (pic.image.startsWith("data:")) {
+      triggerLink(pic.image);
+      return;
+    }
+
+    const cleanUrl = pic.image.replace(/^https?:\/\//, "");
+    const jpegProxyUrl = `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&output=jpg&q=95`;
+
+    try {
+      const response = await fetch(jpegProxyUrl);
+      const blob = await response.blob();
+
+      if (blob.type.startsWith("image/")) {
+        const blobUrl = URL.createObjectURL(blob);
+        triggerLink(blobUrl);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        return;
+      }
+    } catch (err) {
+      // Fallback below
+    }
+
+    window.open(pic.image, "_blank");
   };
 
   return (
@@ -45,16 +74,26 @@ function Wishlist() {
                     </Link>
                     <div className="p-4">
                       <h3 className="text-sm font-bold">{pic.title}</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">4K ₹{pic.price4K}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{pic.category}</p>
 
                       <div className="mt-4 flex items-center gap-2">
-                        <button
-                          onClick={() => handleMoveToCart(pic)}
-                          className="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <FaBagShopping />
-                          <span>Buy 4K</span>
-                        </button>
+                        {isSubscribed ? (
+                          <button
+                            onClick={() => handleDownload4K(pic)}
+                            className="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <FaDownload />
+                            <span>Download 4K</span>
+                          </button>
+                        ) : (
+                          <Link
+                            to="/subscribe"
+                            className="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs flex items-center gap-1.5"
+                          >
+                            <FaCrown className="text-amber-300" />
+                            <span>Get 4K Pro</span>
+                          </Link>
+                        )}
                         <button
                           onClick={() => dispatch(removeWishlistItem(pic.id))}
                           className="px-3 py-2 rounded-xl border text-slate-500 text-xs cursor-pointer"

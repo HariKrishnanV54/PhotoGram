@@ -19,38 +19,33 @@ function Footer() {
               <FaCameraRetro className="text-sm" />
             </div>
             <span>
-              Pixel<span className="text-blue-600">Vault</span>
+              Photo<span className="text-blue-600">Gram</span>
             </span>
           </Link>
           <p className="text-xs text-slate-500 mt-3 leading-relaxed">
-            Curated fine-art photography gallery, commercial 4K licenses, and archival museum prints.
+            Curated photography gallery with free 1080p wallpapers and unlimited 4K Pro downloads.
           </p>
         </div>
 
-        {/* Store Links */}
+        {/* Navigation Links */}
         <div>
           <h6 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
-            Explore Store
+            Explore
           </h6>
           <ul className="space-y-2 text-xs text-slate-500">
             <li>
               <Link to="/" className="hover:text-blue-600 transition-colors">
-                Photo Gallery
+                Explore Gallery
               </Link>
             </li>
             <li>
               <Link to="/wishlist" className="hover:text-blue-600 transition-colors">
-                Saved Wishlist
+                Saved Pics
               </Link>
             </li>
             <li>
-              <Link to="/cart" className="hover:text-blue-600 transition-colors">
-                Shopping Cart
-              </Link>
-            </li>
-            <li>
-              <Link to="/orders" className="hover:text-blue-600 transition-colors">
-                Orders & Licenses
+              <Link to="/subscribe" className="hover:text-blue-600 transition-colors">
+                4K Pro Subscription
               </Link>
             </li>
           </ul>
@@ -66,17 +61,24 @@ function Footer() {
             <li>Nature & Landscapes</li>
             <li>Chiaroscuro Portraits</li>
             <li>Minimalist Architecture</li>
+            <li>& More...</li>
           </ul>
         </div>
 
         {/* Studio & Social */}
         <div>
           <h6 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
-            Studio Admin
+            Creator Studio
           </h6>
           <p className="text-xs text-slate-500 mb-3">
-            Manage store listings, pricing, and photographer uploads.
+            Upload new photography and organize custom gallery categories.
           </p>
+          <Link
+            to="/manage"
+            className="inline-block mb-3 text-xs font-semibold text-blue-600 hover:underline"
+          >
+            Upload Pic →
+          </Link>
           <div className="flex items-center gap-2.5">
             <a
               href="#instagram"
@@ -108,11 +110,11 @@ function Footer() {
 
       {/* Bottom Copyright Bar */}
       <div className="pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <p>© 2026 PixelVault Photography Store. All rights reserved.</p>
+        <p>© 2026 PhotoGram. All rights reserved.</p>
         <div className="flex items-center gap-4">
-          <span>4K Commercial License</span>
+          <span>Free 1080p Downloads</span>
           <span>•</span>
-          <span>Archival Print Guarantee</span>
+          <span>4K Pro Unlimited Access</span>
         </div>
       </div>
     </footer>

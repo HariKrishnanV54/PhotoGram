@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { FaHeart, FaBagShopping, FaDownload, FaArrowLeft } from "react-icons/fa6";
-import { addToWishlist } from "../redux/WishListSlice";
-import { addToCart } from "../redux/CartSlice";
+import { FaHeart, FaDownload, FaArrowLeft, FaCrown } from "react-icons/fa6";
+import { fetchImages } from "../redux/slice/ImgSlice";
+import { addToWishlist } from "../redux/slice/WishListSlice";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import SideBar from "../components/SideBar";
@@ -13,9 +13,15 @@ function View() {
   const dispatch = useDispatch();
   const { allImages } = useSelector((state) => state.images);
   const wishlist = useSelector((state) => state.wishlistReducer);
-  const cart = useSelector((state) => state.cartReducer);
+  const isSubscribed = sessionStorage.getItem("isPro") === "true";
 
-  const pic = allImages.find((item) => item.id == id) || allImages[0];
+  useEffect(() => {
+    if (allImages.length === 0) {
+      dispatch(fetchImages());
+    }
+  }, [dispatch, allImages.length]);
+
+  const pic = allImages.find((item) => String(item.id) === String(id)) || allImages[0];
 
   const handleSave = () => {
     const exists = wishlist.find((item) => item.id === pic.id);
@@ -27,11 +33,57 @@ function View() {
     }
   };
 
-  const handleCart = () => {
-    const exists = cart.find((item) => item.id === pic.id);
-    dispatch(addToCart(pic));
-    alert(exists ? "4K quantity updated in Cart!" : "Added 4K to Cart!");
+  const handleDownload = async (suffix) => {
+    const triggerLink = (href) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = `${pic.title}-${suffix}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    if (pic.image.startsWith("data:")) {
+      triggerLink(pic.image);
+      return;
+    }
+
+    const cleanUrl = pic.image.replace(/^https?:\/\//, "");
+    const jpegProxyUrl = `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}&output=jpg&q=95`;
+
+    try {
+      const response = await fetch(jpegProxyUrl);
+      const blob = await response.blob();
+
+      if (blob.type.startsWith("image/")) {
+        const blobUrl = URL.createObjectURL(blob);
+        triggerLink(blobUrl);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        return;
+      }
+    } catch (err) {
+      // Fallback below
+    }
+
+    window.open(pic.image, "_blank");
   };
+
+  if (!pic) {
+    return (
+      <div className="flex min-h-screen bg-slate-50">
+        <SideBar />
+        <div className="flex-1 flex flex-col">
+          <TopBar />
+          <main className="p-6 flex-1">
+            <div className="bg-white rounded-2xl border p-10 text-center">
+              <p className="text-sm text-slate-500">Loading pic...</p>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -51,7 +103,7 @@ function View() {
               <img
                 src={pic.image}
                 alt={pic.title}
-                className="w-full max-h-[460px] object-cover rounded-xl"
+                className="w-full h-auto max-h-[600px] object-contain rounded-xl"
               />
             </div>
 
@@ -62,7 +114,7 @@ function View() {
                 </span>
                 <h1 className="text-2xl font-bold text-slate-900 mt-3">{pic.title}</h1>
                 <p className="text-xs text-slate-400 mt-1">
-                  {pic.photographer} • {pic.location}
+                  {pic.photographer} {pic.location && `• ${pic.location}`}
                 </p>
                 <p className="text-sm text-slate-600 mt-4">{pic.description}</p>
 
@@ -72,30 +124,44 @@ function View() {
                     <h3 className="text-sm font-bold">1080p HD (Free)</h3>
                     <p className="text-xs text-slate-500">Personal wallpaper use</p>
                   </div>
-                  <a
-                    href={pic.image}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium flex items-center gap-1.5"
+                  <button
+                    onClick={() => handleDownload("1080p")}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                   >
                     <FaDownload />
                     <span>Free 1080p</span>
-                  </a>
+                  </button>
                 </div>
 
-                {/* Paid 4K Box */}
+                {/* 4K Subscription Box */}
                 <div className="mt-3 p-4 rounded-xl border-2 border-blue-600 bg-blue-50/30 flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold">4K Quality (₹{pic.price4K})</h3>
-                    <p className="text-xs text-slate-500">{pic.resolution} • High resolution</p>
+                    <h3 className="text-sm font-bold flex items-center gap-1.5">
+                      <FaCrown className="text-amber-500" />
+                      <span>4K Ultra-HD Quality</span>
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      {pic.resolution || "6000 × 4000 px"} • Included with 4K Pro
+                    </p>
                   </div>
-                  <button
-                    onClick={handleCart}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <FaBagShopping />
-                    <span>Buy 4K</span>
-                  </button>
+
+                  {isSubscribed ? (
+                    <button
+                      onClick={() => handleDownload("4K")}
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <FaDownload />
+                      <span>Download 4K</span>
+                    </button>
+                  ) : (
+                    <Link
+                      to="/subscribe"
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium flex items-center gap-1.5"
+                    >
+                      <FaCrown className="text-amber-300" />
+                      <span>Get 4K</span>
+                    </Link>
+                  )}
                 </div>
               </div>
 

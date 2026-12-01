@@ -7,7 +7,7 @@ import {
   decrementCart,
   removeCartItem,
   emptyCart,
-} from "../redux/CartSlice";
+} from "../redux/slice/CartSlice";
 import Footer from "../components/Footer";
 import TopBar from "../components/TopBar";
 import SideBar from "../components/SideBar";
@@ -20,9 +20,22 @@ function Cart() {
   const totalAmount = cart.reduce((sum, item) => sum + item.totalPrice, 0);
 
   const handleCheckout = () => {
+    const existingDownloads =
+      JSON.parse(sessionStorage.getItem("downloads")) || [];
+    const newOrders = cart.map((item) => ({
+      title: item.title,
+      image: item.image,
+      tier: `4K License (x${item.quantity})`,
+      paid: item.totalPrice,
+    }));
+    sessionStorage.setItem(
+      "downloads",
+      JSON.stringify([...newOrders, ...existingDownloads])
+    );
+
     dispatch(emptyCart());
     alert("4K order placed! Thank you for purchasing.");
-    navigate("/");
+    navigate("/orders");
   };
 
   return (
