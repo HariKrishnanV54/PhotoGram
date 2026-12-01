@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/images`;
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:1000"}/images`;
 
 // 1. Fetch all images from json-server
 export const fetchImages = createAsyncThunk("images/fetchImages", async () => {
